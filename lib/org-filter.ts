@@ -9,18 +9,18 @@ import { orgs } from "./db/schema";
  * treat that as "no org filter".
  */
 export async function resolveOrgFromRequest(
-	request: Request,
+  request: Request,
 ): Promise<{ id: number; slug: string } | null> {
-	const { searchParams } = new URL(request.url);
-	const raw = searchParams.get("org")?.trim().toLowerCase();
-	if (!raw || raw === "all") return null;
+  const { searchParams } = new URL(request.url);
+  const raw = searchParams.get("org")?.trim().toLowerCase();
+  if (!raw || raw === "all") return null;
 
-	const rows = await db
-		.select({ id: orgs.id, slug: orgs.slug })
-		.from(orgs)
-		.where(eq(orgs.slug, raw))
-		.limit(1);
-	return rows[0] ?? null;
+  const rows = await db
+    .select({ id: orgs.id, slug: orgs.slug })
+    .from(orgs)
+    .where(eq(orgs.slug, raw))
+    .limit(1);
+  return rows[0] ?? null;
 }
 
 /**
@@ -32,9 +32,9 @@ export async function resolveOrgFromRequest(
  *   db.select().from(commits).where(and(gte(commits.pushedAt, since), orgFilter))
  */
 export function orgIdCondition(
-	column: AnyColumn,
-	orgId: number | null | undefined,
+  column: AnyColumn,
+  orgId: number | null | undefined,
 ): SQL {
-	if (orgId == null) return sql`true`;
-	return eq(column, orgId);
+  if (orgId == null) return sql`true`;
+  return eq(column, orgId);
 }

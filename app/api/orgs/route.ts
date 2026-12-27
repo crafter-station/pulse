@@ -8,8 +8,8 @@ import { db } from "@/lib/db";
  * Used to populate the org selector in the UI.
  */
 export async function GET() {
-	try {
-		const rows = await db.execute(sql`
+  try {
+    const rows = await db.execute(sql`
 			SELECT
 				o.id,
 				o.slug,
@@ -24,12 +24,12 @@ export async function GET() {
 			ORDER BY o.id ASC
 		`);
 
-		return NextResponse.json(rows.rows);
-	} catch (error) {
-		console.error("Orgs API error:", error);
-		return NextResponse.json(
-			{ error: "Failed to fetch orgs" },
-			{ status: 500 },
-		);
-	}
+    return NextResponse.json(rows.rows);
+  } catch (error) {
+    console.error("Orgs API error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch orgs" },
+      { status: 500 },
+    );
+  }
 }
