@@ -7,11 +7,11 @@ const slug = orgFlag >= 0 ? process.argv[orgFlag + 1] : null;
 
 const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
 const targets = slug
-	? [await getOrgBySlug(slug)].filter((o) => o !== null)
-	: await getActiveOrgs();
+  ? [await getOrgBySlug(slug)].filter((o) => o !== null)
+  : await getActiveOrgs();
 
 for (const org of targets) {
-	const count = await syncOrgRepos(octokit, org);
-	console.log(`${org.slug}: ${count} repos synced`);
+  const count = await syncOrgRepos(octokit, org);
+  console.log(`${org.slug}: ${count} repos synced`);
 }
 process.exit(0);

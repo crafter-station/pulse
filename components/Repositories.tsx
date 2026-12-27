@@ -88,7 +88,9 @@ export function Repositories() {
               const cardContent = (
                 <>
                   <div className="flex items-start justify-between gap-3 mb-3">
-                    <span className={`font-display font-black text-white text-lg truncate transition-colors uppercase ${repo.isPrivate ? "blur-sm select-none" : "group-hover:text-[#FFD800]"}`}>
+                    <span
+                      className={`font-display font-black text-white text-lg truncate transition-colors uppercase ${repo.isPrivate ? "blur-sm select-none" : "group-hover:text-[#FFD800]"}`}
+                    >
                       {repo.name}
                     </span>
                     <div className="flex items-center gap-2 shrink-0">
@@ -116,7 +118,8 @@ export function Repositories() {
                           />
                         ) : (
                           <div className="w-5 h-5 rounded-full bg-[#262626] shrink-0 flex items-center justify-center text-[10px] font-bold text-[#FFD800] border-2 border-[#333]">
-                            {repo.topContributorThisWeek.username[0]?.toUpperCase() ?? "?"}
+                            {repo.topContributorThisWeek.username[0]?.toUpperCase() ??
+                              "?"}
                           </div>
                         )}
                         <span className="truncate text-[#A3A3A3]">
@@ -128,9 +131,15 @@ export function Repositories() {
                 </>
               );
               return repo.isPrivate ? (
-                <div key={repo.name} className={cardClass}>{cardContent}</div>
+                <div key={repo.name} className={cardClass}>
+                  {cardContent}
+                </div>
               ) : (
-                <Link key={repo.name} href={`/repositories/${encodeURIComponent(repo.name)}`} className={cardClass}>
+                <Link
+                  key={repo.name}
+                  href={`/repositories/${encodeURIComponent(repo.name)}`}
+                  className={cardClass}
+                >
                   {cardContent}
                 </Link>
               );

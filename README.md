@@ -62,13 +62,13 @@ bun dev    # https://pulse.localhost via portless
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `bun run migrate:pulse-2` | Adds the repo metadata, creator and `repo_stats` schema, and registers the four orgs. Idempotent. |
-| `bun run sync-repos` | Same as the daily cron: syncs repo metadata and today's star counts. `--org <slug>` for one org. |
-| `bun run backfill --org <slug> --days <n>` | Loads commits from each repo's default branch. |
-| `bun run backfill-creators --since <date>` | Attributes repos without a creator to their first commit author. |
-| `bun run backfill-stars` | Rebuilds daily star history from stargazer timestamps. `--repo owner/name` for one repo. |
+| Command                                    | What it does                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `bun run migrate:pulse-2`                  | Adds the repo metadata, creator and `repo_stats` schema, and registers the four orgs. Idempotent. |
+| `bun run sync-repos`                       | Same as the daily cron: syncs repo metadata and today's star counts. `--org <slug>` for one org.  |
+| `bun run backfill --org <slug> --days <n>` | Loads commits from each repo's default branch.                                                    |
+| `bun run backfill-creators --since <date>` | Attributes repos without a creator to their first commit author.                                  |
+| `bun run backfill-stars`                   | Rebuilds daily star history from stargazer timestamps. `--repo owner/name` for one repo.          |
 
 Star history from stargazers misses stars that were later removed, so the counts on past days can be slightly low. The current total always comes from GitHub.
 

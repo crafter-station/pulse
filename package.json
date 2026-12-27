@@ -16,7 +16,12 @@
     "migrate:pulse-2": "bun run scripts/migrate-pulse-2.ts",
     "sync-repos": "bun run scripts/sync-repos.ts",
     "backfill-creators": "bun run scripts/backfill-creators.ts",
-    "backfill-stars": "bun run scripts/backfill-star-history.ts"
+    "backfill-stars": "bun run scripts/backfill-star-history.ts",
+    "lint": "bun lint --no-script",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "typecheck": "bun check --no-script",
+    "check": "bun run lint && bun run format:check && bun run typecheck"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
